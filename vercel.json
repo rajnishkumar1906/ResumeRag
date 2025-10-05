@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "resumerag-backend/config/wsgi.py",
+      "use": "@vercel/python",
+      "config": {
+        "maxLambdaSize": "15mb",
+        "runtime": "python3.10"
+      }
+    },
+    {
+      "src": "resumerag-frontend/package.json",
+      "use": "@vercel/node",
+      "config": {
+        "outputDirectory": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(auth/.*|resumes/.*|jobs/.*|admin/.*)",
+      "dest": "resumerag-backend/config/wsgi.py"
+    },
+    {
+      "src": "/static/(.*)",
+      "dest": "resumerag-backend/static/$1"
+    },
+    {
+      "src": "/media/(.*)",
+      "dest": "resumerag-backend/media/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "resumerag-frontend/dist/$1"
+    }
+  ],
+  "env": {
+    "DJANGO_SETTINGS_MODULE": "config.settings",
+    "GEMINI_API_KEY": "@gemini-api-key",
+    "SECRET_KEY": "@django-secret-key",
+    "DATABASE_URL": "@database-url"
+  }
+}
